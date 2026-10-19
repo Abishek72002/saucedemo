@@ -1,0 +1,7 @@
+[
+  {"test_case": "valid_login", "username": "standard_user", "password": "secret_sauce"},
+  {"test_case": "invalid_login", "username": "locked_out_user", "password": "secret_sauce", "expected_error": "locked out"},
+  {"test_case": "invalid_login", "username": "invalid", "password": "invalid", "expected_error": "do not match"},
+  {"test_case": "invalid_login", "username": "", "password": "", "expected_error": "Username is required"},
+  {"test_case": "invalid_login", "username": "standard_user", "password": "", "expected_error": "Password is required"}
+]
