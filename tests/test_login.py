@@ -2,10 +2,12 @@ import pytest
 import json
 from pages.LoginPage import LoginPage
 from utilities.readTestData import get_test_data
+from pathlib import Path
 
+DATA_FILE = Path(__file__).resolve().parent.parent / "test_data" / "login_data.json"
 
 def load_logins():
-    with open("C://Users//Abishek//PycharmProjects//saucedemo//test_data//login_data.json") as f:
+    with open(DATA_FILE) as f:
         data = json.load(f)
     return [
         (entry["username"], entry["password"], entry["expected_error"])
@@ -15,7 +17,6 @@ def load_logins():
 
 
 class TestLogin:
-
     @pytest.mark.smoke
     @pytest.mark.regression
     @pytest.mark.login
