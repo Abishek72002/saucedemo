@@ -1,4 +1,5 @@
 import pytest
+import os
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.chrome.options import Options as ChromeOptions
@@ -28,6 +29,11 @@ def get_driver(browser):
     elif browser == "chrome":
         options = ChromeOptions()
         options.add_argument("--incognito")
+        options.add_argument("--window-size=1920,1080")
+        if os.getenv("CI"):
+            options.add_argument("--headless=new")
+            options.add_argument("--no-sandbox")
+            options.add_argument("--disable-dev-shm-usage")
         return webdriver.Chrome(options=options)
     else:
         raise ValueError(f"Unsupported browser in config.ini: {browser}")
@@ -87,5 +93,6 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call" and report.failed:
         driver = item.funcargs.get("setup")
         if driver:
+            os.makedirs("screenshots", exist_ok=True)
             screenshot_name = item.name.replace("[", "_").replace("]", "_")
             driver.save_screenshot(f"screenshots/{screenshot_name}.png")
