@@ -55,9 +55,6 @@ expected_total = round(sum([float(p.text.strip("$")) for p in prices]), 2)
 actual_total = wait.until(ec.visibility_of_element_located((By.XPATH, "//div[@class='summary_subtotal_label']")))
 a_total = actual_total.text.split("$")
 total = round(float(a_total[1]), 2)
-
-print(f"expected total: {expected_total}")
-print(total)
-
-print(type(total))
-# time.sleep(3)
+wait.until(ec.element_to_be_clickable((By.ID, "finish"))).click()
+print(wait.until(ec.presence_of_element_located((By.XPATH, "//h2[@class='complete-header']"))).text)
+time.sleep(2)
